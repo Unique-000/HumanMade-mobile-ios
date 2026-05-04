@@ -9,13 +9,25 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            Tab("Verify", systemImage: "shield.lefthalf.filled") {
+                VerifyView()
+                
+            }
+
+            Tab("Photos", systemImage: "photo.on.rectangle.angled") {
+                PhotosView()
+            }
+
+
+            Tab("", systemImage: "camera", role: .search){
+
+            }
+            
+            
         }
-        .padding()
+
+        .tint(Color(.systemGreen))
     }
 }
 
