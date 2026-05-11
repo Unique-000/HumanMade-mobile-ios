@@ -8,29 +8,28 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var photoStore = CapturedPhotoStore()
+
     var body: some View {
         TabView {
             Tab("Verify", systemImage: "shield.lefthalf.filled") {
                 VerifyView()
-                
             }
 
             Tab("Photos", systemImage: "photo.on.rectangle.angled") {
-                PhotosView()
+                PhotosView(photoStore: photoStore)
             }
 
-
-            Tab("", systemImage: "camera", role: .search){
-
+            Tab("Camera", systemImage: "camera.viewfinder", role:.search) {
+                CameraView(photoStore: photoStore)
             }
-            
-            
         }
-
         .tint(Color(.systemGreen))
     }
 }
 
-#Preview {
-    ContentView()
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
 }
